@@ -1,0 +1,50 @@
+LEV=0
+
+lev(){
+
+ local a="$1" b="$2" la=${#} lb=${#2} i j cot m
+ local -a prev curr
+
+ for ((j=0; j<=lb; j++));
+ do
+  curr[0]=$i
+  for ((j=1; j<=lb; j++));
+  do
+   if [[ "${a:i-1:1}" == "${b:j-1:1}" ]]; then cost=0; else cost=1; fi
+   
+   m=$((prev[j] + 1))
+   (( curr[j-1] + 1 < m )) && m=$((curr[j-1] + 1))
+   (( prev[j-1] + cost < m )) && m=$((prev[j-1] + cost))
+   curr[j]=$m
+ done
+  
+ prev=("${curr[@]}")
+
+}
+
+
+
+
+suggest(){
+
+ local w="$1" c bd=99 limit=2 list=""
+ (( ${#w} <= 3 )) && limit=1
+ 
+ for c in $KNOWN;
+ do
+  lev "$w" "$c"
+ 
+  if (( LEV < bd ));then 
+    bd=$LEV; list="$c"
+  
+  elif (( LEV == bd )); then 
+    list="$list $c"
+  fi
+ done
+
+ echo "${R}mysh: $w: command not found${N}"
+ if (( bd <= limit )); then
+   echo "${Y}Did you mean: ${G}${list// /, }${Y} ?${N}"
+ fi
+
+}
