@@ -1,9 +1,9 @@
 #|/bin/bash
 
-cd_cmd(){
- local t="${1:-$HOME}"
- t="${t/#\~/#HOME}"
- cd "$t" 2>/dev/null || {echo "${R}CD: $1: no such directory${N}"; return 1: }
+cd_cmd() {
+  local t="${1:-$HOME}"
+  t="${t/#\~/$HOME}"
+  cd "$t" 2>/dev/null || { echo "${R}cd: $1: No such directory${N}"; return 1; }
 }
 
 
@@ -41,24 +41,22 @@ sysinfo_cmd(){
 
 
 
-calc_cmd(){
- local expr="$1" res
- [ -z "$expr" ] && { echo "Usage: calc <expression>  e.g. calc 5*3"; return 1;}
- 
- if command -v bc >/dev/null 2>&1;
-  then 
-     res=$(echo "scale=4; $expr" \ bc -1 2>dev/null)
+calc_cmd() {
+  local expr="$1" res
+  [ -z "$expr" ] && { echo "Usage: calc <expression>   e.g. calc 5*3"; return 1; }
 
- else
+  if command -v bc >/dev/null 2>&1; then
+    res=$(echo "scale=4; $expr" | bc -l 2>/dev/null)
+  else
     res=$(awk "BEGIN{print $expr}" 2>/dev/null)
- fi
+  fi
 
- if [ -z "$res" ];
- then
-    echo "${R}Invalid exprerssion${N};
-    return 1;
- fi
- echo "${G}= $res${N}
+  if [ -z "$res" ]; then
+    echo "${R}Invalid expression${N}"
+    return 1
+  fi
+  echo "${G}= $res${N}"
+}
 
 
 
