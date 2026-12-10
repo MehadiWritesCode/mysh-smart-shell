@@ -40,6 +40,13 @@ suggest() {
     fi
   done
 
+  if (( bd > limit && ${#w} >= 2 )); then
+    list=""
+    for c in $KNOWN; do [[ "$c" == "$w"* ]] && list="$list $c"; done
+    list="${list# }"
+    [ -n "$list" ] && bd=0
+  fi
+
   echo "${R}mysh: $w: command not found${N}"
   if (( bd <= limit )); then
     echo "${Y}Did you mean: ${G}${list// /, }${Y} ?${N}"

@@ -1,4 +1,4 @@
-#|/bin/bash
+#!/bin/bash
 
 cd_cmd() {
   local t="${1:-$HOME}"
@@ -18,7 +18,7 @@ sysinfo_cmd(){
  pct=$((used * 100 / total))
 
  up=$(awk '{s=int($1); printf "%dh %dm", s/3600, (s%3600)/60}' /proc/uptime)
- load=$(cut -d' '-f1-3 /proc/loadavg)
+ load=$(cut -d' ' -f1-3 /proc/loadavg)
 
  filled=$((pct / 5)); bar=""
  for ((i=0; i<20; i++));
@@ -33,7 +33,7 @@ sysinfo_cmd(){
 
  echo "${C}---- System Info ----${N}"
  echo "User    : $USER@$(hostname)"
- echo "CPU     : #cpu ($cores cores)"
+ echo "CPU     : $cpu ($cores cores)"
  echo "RAM     : ${used}MB / ${total}MB  [$bar] ${pct}%"
  echo "Load    : $load"
  echo "Uptime  : $up"

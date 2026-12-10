@@ -32,7 +32,7 @@ banner
 while true;
 do
  # build the promt
- dir="${PWD/#$HOME/~}"
+ if [[ "$PWD" == "$HOME"* ]]; then dir="~${PWD#$HOME}"; else dir="$PWD"; fi
  
  # Green prompt if the last command succeeded,red if it failed
  if [ "$LAST" -eq 0 ]; then COL=$PG; else  COL=$PR; fi
