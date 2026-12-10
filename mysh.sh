@@ -6,7 +6,7 @@
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # the order matters: config first , because the other files use its variables.
-for module in config ui suggest builtins extras jobs pipe exec;
+for module in config ui suggest builtins extras daily jobs pipe exec;
 do
  if [ -f "$SCRIPT_DIR/lib/$module.sh" ];
   then
@@ -77,7 +77,7 @@ do
  # execute
  case "$cmd" in
  exit|quit) echo "Bye!"; break;;
- help)      show_help;            LAST=0 ;;
+ help)      show_help "$args";    LAST=$? ;;
  clear)     clear;	            	LAST=0 ;;
  cd)	      cd_cmd "$args";	      LAST=$? ;;
  history)   nl -ba "$HIST_FILE";  LAST=0 ;;
@@ -88,6 +88,11 @@ do
  backup)    backup_cmd "$args";   LAST=$? ;;
  jobs)      jobs_cmd;             LAST=0 ;;
  fg)        fg_cmd "$args";       LAST=$? ;;
+ todo)      todo_cmd "$args";     LAST=$? ;;
+ timer)     timer_cmd "$args";    LAST=$? ;;
+ passgen)   passgen_cmd "$args";  LAST=$? ;;
+ conv)      conv_cmd $args;       LAST=$? ;;
+ expense)   expense_cmd "$args";  LAST=$? ;;
  stats)     stats_cmd;            LAST=$? ;;
  psinfo)    psinfo_cmd $args;     LAST=$? ;;
  disk)      disk_cmd;             LAST=$? ;;
